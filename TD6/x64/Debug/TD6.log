@@ -1,0 +1,11 @@
+﻿  PlatformeCasseBrique.cpp
+D:\Documents\MASTER COURS\SEM1\PROG\TDs\TD6\TD6\TD6\PlatformeCasseBrique.h(39,30): warning C4244: 'argument' : conversion de 'double' en 'int', perte possible de données
+  (compiler le fichier source 'PlatformeCasseBrique.cpp')
+  
+D:\Documents\MASTER COURS\SEM1\PROG\TDs\TD6\TD6\TD6\PlatformeCasseBrique.h(39,27): warning C4244: 'argument' : conversion de 'double' en 'int', perte possible de données
+  (compiler le fichier source 'PlatformeCasseBrique.cpp')
+  
+D:\Documents\MASTER COURS\SEM1\PROG\TDs\TD6\TD6\TD6\PlatformeCasseBrique.cpp(16,47): warning C4244: '=' : conversion de 'double' en 'int', perte possible de données
+D:\Documents\MASTER COURS\SEM1\PROG\TDs\TD6\TD6\TD6\PlatformeCasseBrique.cpp(17,48): warning C4244: '=' : conversion de 'double' en 'int', perte possible de données
+D:\Documents\MASTER COURS\SEM1\PROG\TDs\TD6\TD6\TD6\PlatformeCasseBrique.cpp(62,31): warning C4244: '+=' : conversion de 'float' en 'int', perte possible de données
+  TD6.vcxproj -> D:\Documents\MASTER COURS\SEM1\PROG\TDs\TD6\TD6\x64\Debug\TD6.exe
