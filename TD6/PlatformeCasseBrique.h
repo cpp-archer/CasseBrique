@@ -110,6 +110,8 @@ class PlateformeCasseBrique {
     // attribut utilisé pour détecter quand le joueur arrête en fermant la fenêtre
     // bien utile pour la question 2.3
     bool abandon = false;
+
+    int vies = 3;
     
 public:
     PlateformeCasseBrique(SDL_Renderer *renderer);
