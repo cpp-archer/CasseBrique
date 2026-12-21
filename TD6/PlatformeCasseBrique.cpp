@@ -13,7 +13,7 @@ PlateformeCasseBrique::PlateformeCasseBrique(SDL_Renderer *renderer): monRendere
             Brique briques;
 
             briques.y = 100 + ligne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
-            briques.x = 200 + colonne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
+            briques.x = 120 + colonne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
 
             //monVectBriques.push_back(briques); ////mise en commentaire pour mettre en place les briques bonus
             if (ligne == 2 && colonne == 4) { 
@@ -34,10 +34,10 @@ PlateformeCasseBrique::initJoueurBalle(){
     monPlateau.vitesse = 0; //je rajoute cette ligne car sinon le plateau PART à droite hors screen
     
     Balle b;
-    b.x = ReglageJeu::LARGEUR_FENETRE/2.0;
-    b.y = ReglageJeu::HAUTEUR_FENETRE/2.0;
-    b.vDirX = 5.0;
-    b.vDirY = -5.0;
+    b.x = monPlateau.x + monPlateau.largeur / 2;
+    b.y = monPlateau.y - ReglageJeu::LARGEUR_BALLE;
+    b.vDirX = 3.0;
+    b.vDirY = -3.0;
     monVectBalles.push_back(b);
     
 
@@ -106,11 +106,10 @@ PlateformeCasseBrique::miseAjourVectVitesse(Balle &uneBalle){
                 newBalle.vDirX *= -1;
                 monVectBalles.push_back(newBalle);
             }
-            b.solide = 0;
+            b.solide--;
             break;
+        }
     }
-}
-
 
 }
 
@@ -134,10 +133,10 @@ PlateformeCasseBrique::tick(){
             switch( event.key.keysym.sym )
             {
                 case SDLK_LEFT:
-                    monPlateau.vitesse = -30.0;
+                    monPlateau.vitesse = -15.0;
                     break;
                 case SDLK_RIGHT:
-                    monPlateau.vitesse  = 30.0;
+                    monPlateau.vitesse  = 15.0;
                     break;
             }
         }
