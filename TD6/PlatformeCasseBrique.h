@@ -39,6 +39,8 @@ class PlateformeCasseBrique {
             fillCircle(r, x, y, ReglageJeu::LARGEUR_BALLE, c);
         };
         static bool ballePerdue (const Balle& b) { return (b.estPerdue); };
+
+        
         
     };
     
@@ -73,6 +75,10 @@ class PlateformeCasseBrique {
         int solide=1;
         int hauteur = ReglageJeu::EPAISSEUR_BRIQUE;
         int largeur = ReglageJeu::LONGUEUR_BRIQUE;
+
+        //0 si la brique est normale, 1 si cest celle qui agrandit le plateau
+        int type = 0;
+
         void render(SDL_Renderer *r){
             if (solide) {
                 SDL_SetRenderDrawColor(r, 0, 150, 255, 255);
@@ -114,6 +120,9 @@ class PlateformeCasseBrique {
     int vies = 3;
 
     int score = 0;
+
+    bool plateauAgrandit = false;
+    Uint32 tempsFinAgrandissement = 0;
     
 public:
     PlateformeCasseBrique(SDL_Renderer *renderer);

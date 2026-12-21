@@ -20,8 +20,14 @@ PlateformeCasseBrique::PlateformeCasseBrique(SDL_Renderer *renderer): monRendere
                 briques.solide = 2;
             }
             monVectBriques.push_back(briques); //on le déplace ici
+
+            if (ligne == 1 && colonne == 5) {
+                briques.type = 1;
+            }
         }
     }
+
+
     monRenderer = renderer;
     
 }
@@ -101,6 +107,20 @@ PlateformeCasseBrique::miseAjourVectVitesse(Balle &uneBalle){
         if (b.solide && b.collision(uneBalle)) {
             uneBalle.vDirY *= -1;
            
+
+
+            //brique agrandissement
+            if (b.type = 1) {
+                if (!plateauAgrandit) {
+                    monPlateau.x -= 30;
+                    monPlateau.largeur = 150;
+                    plateauAgrandit = true;
+                }
+
+               tempsFinAgrandissement = SDL_GetTicks() + 6000;
+            }
+
+            //brique multiballe
             if (b.solide == 2) {
                 Balle newBalle = uneBalle;
                 newBalle.vDirX *= -1;
@@ -178,6 +198,13 @@ PlateformeCasseBrique::tick(){
         }
 
         miseAjourVectVitesse(b);
+    }
+
+    // Vérification du temps d'agrandissement
+    if (plateauAgrandit && SDL_GetTicks() >= tempsFinAgrandissement) {
+        monPlateau.largeur = ReglageJeu::LARGEUR_PLATEAU;
+        monPlateau.x += 30;
+        plateauAgrandit = false;
     }
 
     // Affichage Joueur
