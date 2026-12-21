@@ -112,6 +112,8 @@ class PlateformeCasseBrique {
     bool abandon = false;
 
     int vies = 3;
+
+    int score = 0;
     
 public:
     PlateformeCasseBrique(SDL_Renderer *renderer);
@@ -121,6 +123,8 @@ public:
     void miseAjourVectVitesse(Balle &uneBalle);
     
     bool gameOver();
+
+    int getScore() const { return score; }
     
 };
 

@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>D:\Documents\MASTER COURS\SEM1\PROG\SDL\SDL2-devel-2.32.10-VC\SDL2-2.32.10\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\Documents\MASTER COURS\SEM1\PROG\SDL\SDL2-devel-2.32.10-VC\SDL2-2.32.10\include;D:\Documents\MASTER COURS\SEM1\PROG\SDL\SDL2_ttf-2.24.0\SDL2_ttf-2.24.0\acinclude</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -127,7 +127,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>D:\Documents\MASTER COURS\SEM1\PROG\SDL\SDL2-devel-2.32.10-VC\SDL2-2.32.10\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\Documents\MASTER COURS\SEM1\PROG\SDL\SDL2-devel-2.32.10-VC\SDL2-2.32.10\include;D:\Documents\MASTER COURS\SEM1\PROG\SDL\SDL2_ttf-2.24.0\SDL2_ttf-2.24.0\acinclude</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
