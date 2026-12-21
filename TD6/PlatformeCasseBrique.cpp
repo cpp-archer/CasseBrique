@@ -56,7 +56,6 @@ PlateformeCasseBrique::initJoueurBalle(){
 }
 
 
-
 void PlateformeCasseBrique::miseAjourPosPlateau(){
     
     monPlateau.x += monPlateau.vitesse;
