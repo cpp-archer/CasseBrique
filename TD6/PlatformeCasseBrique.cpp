@@ -15,7 +15,11 @@ PlateformeCasseBrique::PlateformeCasseBrique(SDL_Renderer *renderer): monRendere
             briques.y = 100 + ligne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
             briques.x = 200 + colonne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
 
-            monVectBriques.push_back(briques);
+            //monVectBriques.push_back(briques); ////mise en commentaire pour mettre en place les briques bonus
+            if (ligne == 2 && colonne == 4) { 
+                briques.solide = 2;
+            }
+            monVectBriques.push_back(briques); //on le déplace ici
         }
     }
     monRenderer = renderer;
@@ -82,17 +86,28 @@ PlateformeCasseBrique::miseAjourVectVitesse(Balle &uneBalle){
     if (uneBalle.x >=  ReglageJeu::LARGEUR_FENETRE-1 || uneBalle.x <  0){
         uneBalle.vDirX *= -1;
     }
-    if (uneBalle.y >=  ReglageJeu::HAUTEUR_FENETRE-1 || uneBalle.y <  0){
+    //on ne veut plus qu'elle rebondisse en bas de l'écran donc on commente 
+    /*if (uneBalle.y >=  ReglageJeu::HAUTEUR_FENETRE-1 || uneBalle.y <  0){
+        uneBalle.vDirY *= -1;
+    }*/
+    if (uneBalle.y < 0) {
         uneBalle.vDirY *= -1;
     }
+
     if (monPlateau.collision(uneBalle)) {
         uneBalle.vDirY *= -1;
     }
     for (Brique& b : monVectBriques) {
-    if (b.solide && b.collision(uneBalle)) {
-        uneBalle.vDirY *= -1;
-        b.solide = 0;
-        break;
+        if (b.solide && b.collision(uneBalle)) {
+            uneBalle.vDirY *= -1;
+           
+            if (b.solide == 2) {
+                Balle newBalle = uneBalle;
+                newBalle.vDirX *= -1;
+                monVectBalles.push_back(newBalle);
+            }
+            b.solide = 0;
+            break;
     }
 }
 
@@ -154,12 +169,34 @@ PlateformeCasseBrique::tick(){
         b.x = ((int) (b.x+b.vDirX));
         b.y = ((int) (b.y+b.vDirY));
         miseAjourVectVitesse(b);
+
+        //estPerdue devients TRUE pour la condition de lose
+        b.x = ((int)(b.x + b.vDirX));
+        b.y = ((int)(b.y + b.vDirY));
+
+        if (b.y > monPlateau.y + monPlateau.epaisseur) {
+            b.estPerdue = true;
+        }
+
+        miseAjourVectVitesse(b);
     }
+
     // Affichage Joueur
     monPlateau.render(monRenderer);
     
-    if (monVectBalles.size()==0){
-        initJoueurBalle();
+    //affichage des 3 plateaux de vie
+    SDL_SetRenderDrawColor(monRenderer, 240, 100, 80, 255);
+
+    for (int i = 0; i < vies; i++) {
+        SDL_Rect vie = { 20 + i * 30, 615, 20, 6 };
+        SDL_RenderFillRect(monRenderer, &vie);
+    }
+
+    if (monVectBalles.size()==0 && vies > 0){
+        vies--;
+
+        if (vies > 0) {
+            initJoueurBalle();}
     }
     SDL_RenderPresent(monRenderer);
     return  true;
@@ -168,7 +205,8 @@ PlateformeCasseBrique::tick(){
 
 
 bool PlateformeCasseBrique::gameOver(){
-    return monVectBalles.size() <= 0 || abandon;
+    //return monVectBalles.size() <= 0 || abandon;
+    return vies <= 0 || abandon;
 }
 
 
