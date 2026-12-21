@@ -74,17 +74,26 @@ class PlateformeCasseBrique {
         int hauteur = ReglageJeu::EPAISSEUR_BRIQUE;
         int largeur = ReglageJeu::LONGUEUR_BRIQUE;
         void render(SDL_Renderer *r){
+            if (solide) {
+                SDL_SetRenderDrawColor(r, 0, 150, 255, 255);
+                SDL_Rect rec = { x,y, largeur, hauteur };
+                SDL_RenderFillRect(r, &rec);
+            }
+         
         };
 
         bool collision(const Balle &b ) const {
-            if (b.x >= x && b.x <= x + largeur && b.y + ReglageJeu::LARGEUR_BALLE >= y) {
-                return true;
-            }
-                
-            else 
-            {
-                return false;
-            }
+            SDL_Rect rectBrique = { x, y, largeur, hauteur };
+
+            SDL_Rect rectBalle = {
+                (int)b.x,
+                (int)b.y,
+                ReglageJeu::LARGEUR_BALLE,
+                ReglageJeu::LARGEUR_BALLE
+            };
+
+            return SDL_HasIntersection(&rectBrique, &rectBalle);
+        
          };
         
     };

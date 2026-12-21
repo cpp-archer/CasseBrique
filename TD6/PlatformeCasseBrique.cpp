@@ -6,6 +6,18 @@
 
 PlateformeCasseBrique::PlateformeCasseBrique(SDL_Renderer *renderer): monRenderer(renderer){
     initJoueurBalle();
+
+    for (int ligne = 0; ligne < 5; ligne++) {
+        for (int colonne = 0; colonne < 10; colonne++) {
+
+            Brique briques;
+
+            briques.y = 100 + ligne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
+            briques.x = 200 + colonne * (ReglageJeu::LONGUEUR_BRIQUE + ReglageJeu::ESPACE_BRIQUE);
+
+            monVectBriques.push_back(briques);
+        }
+    }
     monRenderer = renderer;
     
 }
@@ -15,6 +27,8 @@ void
 PlateformeCasseBrique::initJoueurBalle(){
     monPlateau.x = ReglageJeu::LARGEUR_FENETRE/2.0;
     monPlateau.y = ReglageJeu::HAUTEUR_FENETRE - ReglageJeu::HAUTEUR_FENETRE/8.0 ;
+    monPlateau.vitesse = 0; //je rajoute cette ligne car sinon le plateau PART à droite hors screen
+    
     Balle b;
     b.x = ReglageJeu::LARGEUR_FENETRE/2.0;
     b.y = ReglageJeu::HAUTEUR_FENETRE/2.0;
@@ -55,8 +69,6 @@ PlateformeCasseBrique::initJoueurBalle(){
     //}
 }
 
-
-
 void PlateformeCasseBrique::miseAjourPosPlateau(){
     
     monPlateau.x += monPlateau.vitesse;
@@ -76,6 +88,15 @@ PlateformeCasseBrique::miseAjourVectVitesse(Balle &uneBalle){
     if (monPlateau.collision(uneBalle)) {
         uneBalle.vDirY *= -1;
     }
+    for (Brique& b : monVectBriques) {
+    if (b.solide && b.collision(uneBalle)) {
+        uneBalle.vDirY *= -1;
+        b.solide = 0;
+        break;
+    }
+}
+
+
 }
 
 bool
@@ -119,11 +140,12 @@ PlateformeCasseBrique::tick(){
                     break;
             }
         }
-       
-       miseAjourPosPlateau();
-
     }
-    
+    miseAjourPosPlateau();
+
+    for (Brique& briques : monVectBriques) {
+        briques.render(monRenderer);
+    }
     // Mise à jour balle:
     // Suppression des doublons
     monVectBalles.remove_if(Balle::ballePerdue);
